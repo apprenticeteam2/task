@@ -1,6 +1,11 @@
+:root {
+	--font_size_form: 1em;
+	--font_size_p: 0.9em;
+}
+
 * {
 	box-sizing: border-box;
-	color: var(--color);
+	color: var(--color_font);
 	font-family: 'Arial', 'Helvetica', sans-serif;
 }
 
@@ -11,6 +16,7 @@ body {
 a {
 	color: inherit;
 	text-decoration: none;
+	cursor: pointer;
 }
 
 h1 {
@@ -26,10 +32,9 @@ h2 {
 }
 
 .container {
-	width: 100%;
-	max-width: 1000px;
-	margin: 0 auto;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+  display: flex;
+  flex-direction: column;
+  max-width: 800px; /* 適宜調整 */
+  margin: 0 auto;
+  box-sizing: border-box;
 }

@@ -4,6 +4,50 @@
 	<%= render partial: '_head', locals: { styles: ['reset', 'global', 'header', 'main', 'history']} %>
 	<body>
 		<%= render '_header' %>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Time Task | 履歴</title>
+		<link rel="stylesheet" href="css/reset.css" />
+		<link rel="stylesheet" href="css/global.css" />
+		<link rel="stylesheet" href="css/color.css" />
+		<link rel="stylesheet" href="css/header.css" />
+		<link rel="stylesheet" href="css/main.css" />
+		<link rel="stylesheet" href="css/history.css" />
+		<script src="https://kit.fontawesome.com/5ba856e811.js" crossorigin="anonymous"></script>
+	</head>
+	<body>
+		<header>
+			<div class="title">
+				<a href="index.html"><h1>Time Task</h1></a>
+			</div>
+
+			<!-- モバイル用nav menu -->
+			<div class="hamburger-menu" onclick="showSidebar()">
+				<a class="icon-wrapper" href="#">
+					<i class="fa-solid fa-bars"></i>
+				</a>
+			</div>
+			<!-- ハンバーガーメニューを押したら表示 -->
+			<nav class="sidebar">
+				<ul>
+					<li onclick="hideSidebar()">
+						<a href="#"><i class="fa-solid fa-xmark"></i></a>
+					</li>
+					<li><a href="add-task.html">追加</a></li>
+					<li><a href="edit-task.html">編集</a></li>
+					<li><a href="history.html">履歴</a></li>
+				</ul>
+			</nav>
+			<!-- デスクトップ用nav menu -->
+			<nav class="hide-on-mobile">
+				<ul>
+					<li><a href="add-task.html">追加</a></li>
+					<li><a href="edit-task.html">編集</a></li>
+					<li><a href="history.html">履歴</a></li>
+				</ul>
+			</nav>
+		</header>
 		<main class="container">
 			<h2>タスク履歴</h2>
 			<div class="date-picker-wrapper">

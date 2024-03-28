@@ -1,13 +1,11 @@
 header {
 	background-color: var(--color_header);
 	box-shadow:
-  0px 0px 0.9px rgba(0, 0, 0, 0.031),
-  0px 0px 2px rgba(0, 0, 0, 0.045),
-  0px 0px 3.6px rgba(0, 0, 0, 0.055),
-  0px 0px 5.9px rgba(0, 0, 0, 0.065),
-  0px 0px 9.8px rgba(0, 0, 0, 0.075),
-  0px 0px 17.1px rgba(0, 0, 0, 0.089),
-  0px 0px 37px rgba(0, 0, 0, 0.12)
+  0px 0px 2.7px rgba(0, 0, 0, 0.007),
+  0px 0px 6.9px rgba(0, 0, 0, 0.009),
+  0px 0px 14.2px rgba(0, 0, 0, 0.011),
+  0px 0px 29.2px rgba(0, 0, 0, 0.014),
+  0px 0px 80px rgba(0, 0, 0, 0.02)
 ;
 	width: 100%;
 	list-style: none;
@@ -38,7 +36,12 @@ header {
 }
 
 .hamburger-menu a:hover {
-	background-color: #f0f0f0;
+	/* background-color: var(--color_nav_hover); */
+	opacity: 0.5
+}
+
+.title h1:hover {
+	opacity: 0.5;
 }
 
 nav ul {
@@ -63,8 +66,10 @@ nav a {
 }
 
 nav a:hover {
-	background-color: #f0f0f0;
+	/* background-color: var(--color_nav_hover); */
+	opacity: 0.5;
 }
+
 
 .sidebar {
 	position: fixed;
