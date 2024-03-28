@@ -1,0 +1,42 @@
+
+.btn-wrapper .edit-button, .btn-wrapper .delete-button {
+  background-color: var( --color_btn_bg);
+  color: var(--color_btn_txt);
+  border: none;
+  border-radius: 20px;
+  padding: 15px 30px;
+  font-size: 1em;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+  margin: 0 auto;
+  margin-bottom: 10px;
+}
+
+
+/* ホバー時のスタイル */
+.btn-wrapper .edit-button:hover, .btn-wrapper .delete-button:hover {
+  opacity: 0.8;
+}
+
+
+.btn-wrapper {
+  display: flex;
+  justify-content: space-between;
+}
+
+
+.btn-wrapper .edit-button {
+  margin-right: 10px;
+}
+
+.btn-wrapper .delete-button {
+  margin-left: 10px;
+}
+
+.delete-button {
+  background-color: var(--color_btn_dlt) !important
+}
