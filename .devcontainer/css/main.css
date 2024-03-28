@@ -43,7 +43,7 @@ header {
 	background-color: var(--color_task_n);
 }
 
-.modal {
+#modal {
 	display: none;
 	position: fixed;
 	z-index: 100;
@@ -55,7 +55,7 @@ header {
   background-color: rgba(0,0,0,0.4);
 }
 
-.modalContent {
+#modalContent {
 	background-color: #fefefe;
 	position: fixed;
 	inset: 0;

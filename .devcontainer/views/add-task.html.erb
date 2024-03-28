@@ -9,8 +9,12 @@
 			<form action="/api/task" method="post">
 				<div>
 					<p>期間</p>
-					<input class="form-time" type="time" name="start_time" />
-					<input class="form-time" type="time" name="end_time" />
+					<label id="labelTime">
+						<input id="startTimeAdd" class="form-time" type="time" name="start_time" />
+						<input id="endTimeAdd" class="form-time" type="time" name="end_time" />
+					<label>
+					<div id="validationMessage" style="color: red;"></div>
+
 				</div>
 				<div>
 					<p>タスク</p>
@@ -29,5 +33,6 @@
 		</main>
 
 		<script src="/js/main.js"></script>
+		<script type="module" src="/js/add_task_validation.js"></script>
 	</body>
 </html>

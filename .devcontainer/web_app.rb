@@ -24,12 +24,13 @@ class WebApp < Grape::API
     end
 
     def render(template)
-      erb_filename, locals =  if template.is_a?(Hash)
-                                [template[:partial], template.fetch(:locals, {})]
-                              else
-                                [template, {}]
-                              end
-
+      erb_filename, locals = if template.is_a?(Hash)
+        [template[:partial], template.fetch(:locals, {})]
+      else
+        [template, {}]
+      end
+      # erbファイルにインスタンス変数を渡すため、新規追加
+      # erb_filename = template.is_a?(Hash) ? template[:partial] : template
       path = File.expand_path("../views/#{erb_filename}.html.erb", __FILE__)
       erb_template = ERB.new(File.read(path))
 
@@ -46,6 +47,7 @@ class WebApp < Grape::API
 
   get '/' do
     @tasks = $task_manager.get_tasks(current_user)
+    # render 'index', locals: {tasks: @tasks}
     render('index')
   end
 
