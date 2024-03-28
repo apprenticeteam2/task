@@ -72,3 +72,15 @@ form > div > p {
   width: 100%;
   box-sizing: border-box; /* ボーダーとパディングを幅に含める */
 }
+
+.time-wrapper-start, .time-wrapper-end {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+}
+
+label {
+  font-size: var(--font_size_p);
+  margin-bottom:0.4em;
+}
