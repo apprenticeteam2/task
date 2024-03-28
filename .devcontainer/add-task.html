@@ -48,8 +48,10 @@
 			<form action="">
 				<div>
 					<p>期間</p>
-					<input class="form-time" type="time" name="start-time" />
-					<input class="form-time" type="time" name="end-time" />
+					<div class="time-range">
+						<input class="form-time" type="time" name="start-time" />
+						<input class="form-time" type="time" name="end-time" />
+					</div>
 				</div>
 				<div>
 					<p>タスク</p>
@@ -57,13 +59,13 @@
 				</div>
 				<div>
 					<p>最近追加したタスク</p>
-					<select name="recent-task" id="recent-task">
+					<select class="form-select" name="recent-task" id="recent-task">
 						<option value="タスク1">タスク1</option>
 						<option value="タスク2">タスク2</option>
 						<option value="タスク3">タスク3</option>
 					</select>
 				</div>
-				<input type="submit" value="追加" />
+				<input class="add-task" type="submit" value="追加" />
 			</form>
 		</main>
 

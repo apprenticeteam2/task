@@ -40,6 +40,10 @@ header {
 	opacity: 0.5
 }
 
+.title h1:hover {
+	opacity: 0.5;
+}
+
 nav ul {
 	width: 100%;
 	list-style: none;

@@ -12,4 +12,8 @@
   --color_fail:#ea4335;
   --color_normal: #34a853;
   --color_nav_hover:#ffffff;
+  --color_input_border: #ddd;
+  --color_form_bg: #F0F9FF;
+  --color_btn_txt: #ffffff;
+  --color_btn_bg: #4285f4;
 }
