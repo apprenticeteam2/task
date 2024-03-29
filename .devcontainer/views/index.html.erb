@@ -6,8 +6,8 @@
     <%= render partial: '_header' %>
     <main class="container">
       <div class="time-wrapper">
-        <time id="time">0:00</time>
-        <time id="date">01/01(日)</time>
+        <time class="time" id="time">0:00</time>
+        <time class="date" id="date">01/01(日)</time>
       </div>
       <div class="tasks">
         <% @tasks && @tasks.each_with_index do |task, idx| %>

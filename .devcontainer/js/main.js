@@ -7,7 +7,7 @@ function hideSidebar() {
 	const sidebar = document.querySelector('.sidebar')
 	sidebar.style.display = 'none'
 }
-
+console.log("hello")
 let lastTime = ''
 let lastDate = ''
 function showTime() {
@@ -29,6 +29,7 @@ function showTime() {
 	if (currentDate !== lastDate) {
 		document.getElementById('date').innerText = currentDate
 		lastDate = currentDate
+
 	}
 }
 
