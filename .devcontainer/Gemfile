@@ -11,4 +11,5 @@ gem 'cgi', '~> 0.4.1'
 gem 'rack'
 gem 'rackup'
 gem 'grape'
-gem "rack-session"
+gem 'rack-session'
+gem 'htmlbeautifier'

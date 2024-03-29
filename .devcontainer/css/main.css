@@ -40,7 +40,7 @@ header {
 	padding: 12px;
 	box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 	border-radius: 10px;
-	background-color: var(--color_task_n);
+	background-color: var(--color_normal);
 }
 
 .modal {
@@ -133,7 +133,7 @@ header {
 	border-radius: 100%;
 	left: 1px;
 	top: 1px;
-	background: #ffffff;
+	background: var(--color_toggle_btn);
 	border: 1px solid var(--color_toggle_bg);
 	z-index: 5;
 	transition: 0.2s;
@@ -147,8 +147,8 @@ header {
 	display: none;
 }
 
-.switch-wrapper input[type='checkbox']:checked + label .toggle-button {
-	background-color: #55c500;
+.switch-wrapper input[type='checkbox']:checked + label .toggle-button{
+	background-color: var(--color_normal);
 }
 
 .switch-wrapper input[type='checkbox']:checked + label .toggle-button::after{

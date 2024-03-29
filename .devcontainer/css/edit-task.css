@@ -1,49 +1,45 @@
-/* CSSリセットや基本スタイル後に追加 */
-p {
-  margin-bottom: 0;
-  color: #122339;
+.btn-wrapper .edit-button,
+.btn-wrapper .delete-button {
+	background-color: var(--color_btn_bg);
+	color: var(--color_btn_txt);
+	border: none;
+	border-radius: 20px;
+	padding: 15px 30px;
+	font-size: 1em;
+	cursor: pointer;
+	margin-top: 20px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+	display: block;
+	width: 100%;
+	max-width: 12rem;
+	margin: 0 auto;
+	margin-bottom: 10px;
 }
 
-form {
-  display: flex;
-  flex-direction: column;
+/* ホバー時のスタイル */
+.btn-wrapper .edit-button:hover,
+.btn-wrapper .delete-button:hover {
+	opacity: 0.8;
 }
 
-.form-time,
-.form-task {
-  padding: 8px;
-  margin-bottom: 8px;
-  border: 1px solid #cccccc;
-  border-radius: 4px;
+.btn-wrapper {
+	display: flex;
+	justify-content: space-between;
 }
 
-#recent-task {
-  padding: 8px;
-  margin-bottom: 16px;
+.btn-wrapper .edit-button {
+	margin-right: 10px;
 }
 
-.edit-button,
-.delete-button {
-  padding: 12px 20px;
-  background-color: #FEE69A;
-  color: #122339;
-  border: none;
-  border-radius: 20px;
-  font-size: 1em;
-  cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin-bottom: 8px;
-  border: 1px solid #DDD;
-  max-width: 300px;
+.btn-wrapper .delete-button {
+	margin-left: 10px;
 }
 
 .delete-button {
-  background-color: #dfddeb
+	background-color: var(--color_btn_dlt) !important;
 }
 
-/* .edit-button:focus {
-  border-color:
-} */
-
-/* レスポンシブ対応 */
-@media (min-width: 670px) {}
+/* 削除HTML FORMを非表示にする */
+.hidden-form {
+	display: none;
+}

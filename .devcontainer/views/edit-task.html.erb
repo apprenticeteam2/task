@@ -1,30 +1,37 @@
 <%# encoding: UTF-8 %>
 <!DOCTYPE html>
 <html lang="ja">
-	<%= render partial: '_head', locals: { styles: ['reset', 'global', 'header', 'edit-task'], title: '編集'} %>
-	<body>
-		<%= render partial: '_header' %>
-		<main class="container">
-			<h2>タスク編集</h2>
-			<form action="/api/task/<%= @task["id"] %>" method="post">
-				<div>
-					<p>期間</p>
-					<input class="form-time" type="time" name="start_time" value="<%= @task["start_time"].strftime('%H:%M') %>"/>
-					<input class="form-time" type="time" name="end_time" value="<%= @task["end_time"].strftime('%H:%M') %>"/>
-				</div>
-				<div>
-					<p>タスク</p>
-					<input class="form-task" type="text" name="task_name" value="<%= @task["name"] %>" />
-				</div>
-				<input class="edit-button" type="submit" value="タスクを編集" />
-				<input type="hidden" name="_method" value="PATCH" />
-			</form>
-			<form action="/api/task/<%= @task["id"] %>" method="post">
-				<input type="hidden" name="_method" value="DELETE" />
-				<input class="delete-button" type="submit" value="タスクを削除">
-			</form>
-		</main>
-
-		<script src="/js/main.js"></script>
-	</body>
+  <%= render partial: '_head', locals: { styles: ['reset', 'global', 'header', 'color', 'add-task', 'edit-task'], title: '編集'} %>
+  <body>
+    <%= render partial: '_header' %>
+    <main class="container">
+      <h2>タスク編集</h2>
+      <form action="/api/task/<%= @task["id"] %>" method="post">
+        <div class="time-range">
+          <div class="time-wrapper-start">
+            <label for="start-time">開始時間</label>
+            <input class="form-time" type="time" name="start_time" value="<%= @task["start_time"].strftime('%H:%M') %>" />
+          </div>
+          <div class="time-wrapper-end">
+            <label class="time-wrapper-" for="start-time">終了時間</label>
+            <input class="form-time" type="time" name="end_time" value="<%= @task["end_time"].strftime('%H:%M') %>" />
+          </div>
+        </div>
+        <div>
+          <p>タスク</p>
+          <input class="form-task" type="text" name="task_name" value="<%= @task["name"] %>" />
+        </div>
+        <div class="btn-wrapper">
+          <input class="edit-button" type="submit" value="タスクを編集" />
+          <button id="delete-button" class="delete-button" type="button">タスクを削除</button>
+        </div>
+        <input type="hidden" name="_method" value="PATCH" />
+      </form>
+      <form id="delete-form" class="hidden-form" action="/api/task/<%= @task["id"] %>" method="post">
+        <input type="hidden" name="_method" value="DELETE" />
+      </form>
+    </main>
+    <script src="/js/main.js"></script>
+    <script src="/js/edit-task.js"></script>
+  </body>
 </html>
