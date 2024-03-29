@@ -29,16 +29,16 @@
                     <div id="toggle" class="toggle-button"></div>
                   </label>
                 </div>
-                <div id="modal" class="modal">
-                  <div id="modalContent">
-                    <span class="closeButton"></span>
-                    <p id="modalText">ここにメッセージが表示されます。</p>
-                  </div>
-                </div>
               </div>
             </a>
           </div>
         <% end %>
+      </div>
+      <div id="modal" class="modal">
+        <div id="modalContent">
+          <span class="closeButton"></span>
+          <p id="modalText">ここにメッセージが表示されます。</p>
+        </div>
       </div>
     </main>
     <script>
@@ -46,8 +46,8 @@
     </script>
     <script src="/js/main.js"></script>
     <script type='module' src="/js/time.js">
-    <script type='module' src="/js/task_time.js">
-      const tasksDataForTime = <%= @tasks.to_json.html_safe %>;
+      <script type='module' src="/js/task_time.js">
+        const tasksDataForTime = <%= @tasks.to_json.html_safe %>;
     </script>
   </body>
 </html>
