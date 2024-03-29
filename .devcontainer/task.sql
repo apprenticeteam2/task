@@ -33,3 +33,14 @@ CREATE TABLE tasks (
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
+
+-- ダミーデータ
+-- INSERT INTO users (username, mail, password, role) VALUES
+-- ('user1', 'user1@example.com', 'pass1', 1),
+-- ('user2', 'user2@example.com', 'pass2', 2),
+-- ('user3', 'user3@example.com', 'pass3', 1);
+
+-- INSERT INTO tasks (user_id, name, start_time, end_time, completed, fine) VALUES
+-- (1, 'Task 1', '2024-03-29 09:00:00', '2024-03-29 11:00:00', FALSE, 0),
+-- (1, 'Task 2', '2024-03-30 10:00:00', '2024-03-30 12:00:00', TRUE, 50),
+-- (2, 'Task 3', '2024-03-31 08:00:00', '2024-03-31 09:30:00', NULL, 0);

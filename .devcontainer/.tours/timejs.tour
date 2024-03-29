@@ -1,0 +1,21 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "time.js",
+  "steps": [
+    {
+      "file": "js/time.js",
+      "description": "JSONから値をとるなら、CSSクラスから値をとる必要がない？\n",
+      "line": 21
+    },
+    {
+      "file": "js/time.js",
+      "description": "ここは、HTMLのチェック機能にアクセスしたいので、HTMLのid属性を取得する。(JSON取得だけで終わらない)",
+      "line": 7
+    },
+    {
+      "file": "js/time.js",
+      "description": "messageに何をいれるのか",
+      "line": 71
+    }
+  ]
+}

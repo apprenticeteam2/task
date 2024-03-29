@@ -1,48 +1,53 @@
 <%# encoding: UTF-8 %>
 <!DOCTYPE html>
 <html lang="ja">
-	<%= render partial: '_head', locals: { styles: ['reset', 'global', 'color', 'header', 'main']} %>
-	<body>
-		<%= render partial: '_header' %>
-		<main class="container">
-			<div class="time-wrapper">
-				<time id="time">0:00</time>
-				<time id="date">01/01(日)</time>
-			</div>
-			<div class="tasks">
-				<% @tasks && @tasks.each_with_index do |task, idx| %>
-				<div class="task">
-					<a href="/edit/<%= task['id'] %>">
-						<div class="time-range">
-							<p>
-								<time class="start-time" datetime="<%= task['start_time'] %>"><%= task['start_time'] %></time>
-								-
-								<time class="end-time" datetime="<%= task['end_time'] %>"><%= task['end_time'] %></time>
-							</p>
-						</div>
-						<div class="task-footer">
-							<div class="task-name"><%= task['name'] %></div>
-							<div class="task-status" role="status"></div>
-							<div class="switch-wrapper">
-								<input type="checkbox" id="switch1" />
-								<label for="switch1">
-									<div id="toggle" class="toggle-button"></div>
-								</label>
-							</div>
-							<div id="modal" class="modal">
-								<div class="modalContent">
-									<span class="closeButton"></span>
-									<p id="modalText">ここにメッセージが表示されます。</p>
-								</div>
-							</div>
-						</div>
-					</a>
-				</div>
-				<% end %>
-			</div>
-		</main>
-
-		<script src="/js/main.js"></script>
-		<script type='module' src="/js/time.js"></script>
-	</body>
+  <%= render partial: '_head', locals: { styles: ['reset', 'global', 'color', 'header', 'main']} %>
+  <body>
+    <%= render partial: '_header' %>
+    <main class="container">
+      <div class="time-wrapper">
+        <time id="time">0:00</time>
+        <time id="date">01/01(日)</time>
+      </div>
+      <div class="tasks">
+        <% @tasks && @tasks.each_with_index do |task, idx| %>
+          <div class="task">
+            <a href="/edit/<%= task['id'] %>">
+              <div class="time-range">
+                <p>
+                  <time class="start-time" datetime="<%= task['start_time'] %>"><%= task['start_time'] %></time>
+                  -
+                  <time class="end-time" datetime="<%= task['end_time'] %>"><%= task['end_time'] %></time>
+                </p>
+              </div>
+              <div class="task-footer">
+                <div class="task-name"><%= task['name'] %></div>
+                <div class="task-status" role="status"></div>
+                <div class="switch-wrapper">
+                  <input type="checkbox" id="switch<%= task['id'] %>" class="switch" />
+                  <label for="switch<%= task['id'] %>">
+                    <div id="toggle" class="toggle-button"></div>
+                  </label>
+                </div>
+                <div id="modal" class="modal">
+                  <div id="modalContent">
+                    <span class="closeButton"></span>
+                    <p id="modalText">ここにメッセージが表示されます。</p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        <% end %>
+      </div>
+    </main>
+    <script>
+      const tasksData = <%= @tasks.to_json.html_safe %>;
+    </script>
+    <script src="/js/main.js"></script>
+    <script type='module' src="/js/time.js">
+    <script type='module' src="/js/task_time.js">
+      const tasksDataForTime = <%= @tasks.to_json.html_safe %>;
+    </script>
+  </body>
 </html>

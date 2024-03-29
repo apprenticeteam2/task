@@ -1,4 +1,6 @@
-
+#validationMessage {
+	margin: 20px auto;
+}
 .time-range {
   display: flex;
   justify-content: start;

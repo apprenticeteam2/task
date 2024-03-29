@@ -48,12 +48,13 @@ class TaskManager
     else
       puts 'タスクは見つかりませんでした。'
     end
+    # return @tasks.to_a
     # DATETIME型をSTRINGに変換
     tasks.each do |row|
       row["start_time"] = row["start_time"].strftime('%H:%M')
       row["end_time"] = row["end_time"].strftime('%H:%M')
     end
-    tasks
+    return tasks.to_a
   rescue Mysql2::Error => e
     puts "タスクの取得に失敗しました: #{e.message}"
   end

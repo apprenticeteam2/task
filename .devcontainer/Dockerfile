@@ -2,6 +2,7 @@ FROM ruby:3.3.0
 WORKDIR /myapp
 # nodejsをインストール
 
+ENV RUBYOPT="-Eutf-8:utf-8"
 RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - \
 && apt-get install -y nodejs
 
@@ -27,6 +28,4 @@ COPY . /myapp
 ENV LANG=ja_JP.UTF-8
 ENV TZ=Asia/Tokyo
 
-# CMD ["ruby", "./main.rb"]
-# CMD ["rackup"]
 CMD ["rackup", "-o", "0.0.0.0", "-p", "8000"]
