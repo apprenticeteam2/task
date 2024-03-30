@@ -41,8 +41,9 @@ class TaskManager
   end
 
   def get_tasks(user_id)
-    query = 'SELECT * FROM tasks WHERE user_id = ?;'
+    query = 'SELECT * FROM tasks WHERE user_id = ? ORDER BY ABS(TIMESTAMPDIFF(SECOND, start_time, NOW())) LIMIT 6;'
     tasks = @client.prepare(query).execute(user_id)
+    puts 'aa'
     if tasks
       puts 'タスクの取得に成功しました。'
     else
