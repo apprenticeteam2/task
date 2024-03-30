@@ -6,32 +6,36 @@
     <%= render partial: '_header' %>
     <main class="container">
       <div class="time-wrapper">
-        <time id="time">0:00</time>
-        <time id="date">01/01(日)</time>
+        <time class="time" id="time">0:00</time>
+        <time class="date" id="date">01/01(日)</time>
       </div>
       <div class="tasks">
-        <% @tasks && @tasks.each_with_index do |task, idx| %>
-          <div id="task<%= task["id"] %>" class="task<%= ' task-success' if task['completed'] == 1 %><%= ' task-fail' if task['completed'] == 0 %>">
-            <a href="/edit/<%= task['id'] %>">
-              <div class="time-range">
-                <p>
-                  <time class="start-time" datetime="<%= task['start_time'] %>"><%= task['start_time'] %></time>
-                  -
-                  <time class="end-time" datetime="<%= task['end_time'] %>"><%= task['end_time'] %></time>
-                </p>
-              </div>
-              <div class="task-footer">
-                <div class="task-name"><%= task['name'] %></div>
-                <div class="task-status" role="status"></div>
-                <div class="switch-wrapper">
-                  <input type="checkbox" id="switch<%= task['id'] %>" class="switch" />
-                  <label for="switch<%= task['id'] %>">
-                    <div id="toggle" class="toggle-button"></div>
-                  </label>
+        <% if @tasks && !@tasks.empty? %>
+          <% @tasks.each_with_index do |task, idx| %>
+            <div id="task<%= task["id"] %>" class="task<%= ' task-success' if task['completed'] == 1 %><%= ' task-fail' if task['completed'] == 0 %>">
+              <a href="/edit/<%= task['id'] %>">
+                <div class="time-range">
+                  <p>
+                    <time class="start-time" datetime="<%= task['start_time'] %>"><%= task['start_time'] %></time>
+                    -
+                    <time class="end-time" datetime="<%= task['end_time'] %>"><%= task['end_time'] %></time>
+                  </p>
                 </div>
-              </div>
-            </a>
-          </div>
+                <div class="task-footer">
+                  <div class="task-name"><%= task['name'] %></div>
+                  <div class="task-status" role="status"></div>
+                  <div class="switch-wrapper">
+                    <input type="checkbox" id="switch<%= task['id'] %>" class="switch" />
+                    <label for="switch<%= task['id'] %>">
+                      <div id="toggle" class="toggle-button"></div>
+                    </label>
+                  </div>
+                </div>
+              </a>
+            </div>
+          <% end %>
+        <% else %>
+          <img src="images/girl.png">
         <% end %>
       </div>
       <div id="modal" class="modal">

@@ -29,6 +29,7 @@ function showTime() {
 	if (currentDate !== lastDate) {
 		document.getElementById('date').innerText = currentDate
 		lastDate = currentDate
+
 	}
 }
 
