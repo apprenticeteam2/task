@@ -14,14 +14,20 @@ class TaskAPI < Grape::API
         puts 'ユーザー存在しない'
         user_id = $task_manager.add_user
         session[:user_id] = user_id
-        puts user_id
-        user_id
       else
         # 既に存在するユーザーを取得
-        puts 'ユーザー存在する'
         puts session[:user_id]
-        puts $task_manager.find_user(session[:user_id])
-        $task_manager.find_user(session[:user_id])
+        user = $task_manager.find_user(session[:user_id])
+        puts user
+        if user
+          puts "ユーザー#{user['id']}がログインしました"
+          user['id']
+        else
+          puts 'セッションのユーザーIDに対応するユーザーがデータベースに存在しない'
+          session.delete(:user_id)
+          user_id = $task_manager.add_user
+          session[:user_id] = user_id
+        end
       end
     end
 
@@ -35,19 +41,17 @@ class TaskAPI < Grape::API
   end
 
   resource :api do
-    # タスク取得 *erbなら使わない
-    # get :tasks do
-    #   tasks_array = $task_manager.get_tasks.map do |task|
-    #     {
-    #       id: task['id'],
-    #       name: task['name'],
-    #       start_time: task['start_time'],
-    #       end_time: task['end_time'],
-    #       completed: task['completed']
-    #     }
-    #   end
-    #   tasks_array
-    # end
+
+    resource :tasks do
+      get :history do
+        user_id = current_user
+        date = params[:date]
+        tasks = $task_manager.get_task_history_by_date(user_id, date)
+        status 200
+        { tasks: tasks }
+      end
+    end
+
     resource :task do
       # タスク追加
       post do
@@ -57,6 +61,17 @@ class TaskAPI < Grape::API
         end_time = Time.parse(params['end_time'])
         $task_manager.add_task(user_id, task_name, start_time, end_time)
         redirect '/', permanent: true
+      end
+
+      # 今日のタスクの完了情報を取得
+      get :complete do
+        user_id = current_user
+        data = $task_manager.get_todays_task_status(user_id)
+        status 200
+        { task_status: data }
+      rescue StandardError => e
+        status 400
+        { error: e.message }
       end
 
       route_param :id do

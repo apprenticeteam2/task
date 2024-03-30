@@ -1,71 +1,37 @@
 <%# encoding: UTF-8 %>
 <!DOCTYPE html>
 <html lang="ja">
-	<%= render partial: '_head', locals: { styles: ['reset', 'global', 'color', 'header', 'main', 'history']} %>
-	<body>
-		<%= render partial: '_header' %>
-		<main class="container">
-			<h2>タスク履歴</h2>
-			<div class="date-picker-wrapper">
-				<input id="date-picker" class="date-picker" type="date" />
-			</div>
-			<div class="tasks">
-				<div class="task task-success">
-					<div class="time-range">
-						<p>
-							<time class="start-time">6:30</time>
-							-
-							<time class="end-time">7:30</time>
-						</p>
-					</div>
-					<div class="task-footer">
-						<div class="task-name">AtCoder A問題</div>
-						<div class="task-status" role="status">成功</div>
-					</div>
-				</div>
-				<div class="task task-fail">
-					<div class="time-range">
-						<p>
-							<time class="start-time">6:30</time>
-							-
-							<time class="end-time">7:30</time>
-						</p>
-					</div>
-					<div class="task-footer">
-						<div class="task-name">AtCoder B問題</div>
-						<div class="task-status" role="status">失敗</div>
-					</div>
-				</div>
-				<div class="task">
-					<div class="time-range">
-						<p>
-							<time class="start-time">6:30</time>
-							-
-							<time class="end-time">7:30</time>
-						</p>
-					</div>
-					<div class="task-footer">
-						<div class="task-name">AtCoder C問題</div>
-						<div class="task-status" role="status">-</div>
-					</div>
-				</div>
-				<div class="task">
-					<div class="time-range">
-						<p>
-							<time class="start-time">6:30</time>
-							-
-							<time class="end-time">7:30</time>
-						</p>
-					</div>
-					<div class="task-footer">
-						<div class="task-name">AtCoder D問題</div>
-						<div class="task-status" role="status">-</div>
-					</div>
-				</div>
-			</div>
-		</main>
-
-		<script src="/js/main.js"></script>
-		<script src="/js/history.js"></script>
-	</body>
+  <%= render partial: '_head', locals: { styles: ['reset', 'global', 'color', 'header', 'main', 'history']} %>
+  <body>
+    <%= render partial: '_header' %>
+    <main class="container">
+      <h2>タスク履歴</h2>
+      <div class="date-picker-wrapper">
+        <input id="date-picker" class="date-picker" type="date" />
+      </div>
+      <div class="tasks">
+        <% if @tasks && !@tasks.empty? %>
+          <% @tasks.each_with_index do |task, idx| %>
+            <div id="task<%= task["id"] %>" class="task<%= ' task-success' if task['completed'] == 1 %><%= ' task-fail' if task['completed'] == 0 %>">
+              <div class="time-range">
+                <p>
+                  <time class="start-time" datetime="<%= task['start_time'] %>"><%= task['start_time'] %></time>
+                  -
+                  <time class="end-time" datetime="<%= task['end_time'] %>"><%= task['end_time'] %></time>
+                </p>
+              </div>
+              <div class="task-footer">
+                <div class="task-name"><%= task['name'] %></div>
+                <div class="task-status" role="status"></div>
+              </div>
+            </div>
+          <% end %>
+        <% else %>
+          <img src="images/girl.png">
+        <% end %>
+      </div>
+    </main>
+    <script src="/js/main.js"></script>
+    <script src="/js/history.js"></script>
+  </body>
 </html>
