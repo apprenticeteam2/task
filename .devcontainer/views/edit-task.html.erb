@@ -9,14 +9,16 @@
       <form action="/api/task/<%= @task["id"] %>" method="post">
         <div class="time-range">
           <div class="time-wrapper-start">
-            <label for="start-time">開始時間</label>
-            <input class="form-time" type="time" name="start_time" value="<%= @task["start_time"].strftime('%H:%M') %>" required/>
+            <label class="labelTimes "for="startTimeEdit">開始時間</label>
+            <input id="startTimeEdit" class="form-time" type="time" name="start_time" value="<%= @task["start_time"].strftime('%H:%M') %>" required />
           </div>
           <div class="time-wrapper-end">
-            <label class="time-wrapper-" for="start-time">終了時間</label>
-            <input class="form-time" type="time" name="end_time" value="<%= @task["end_time"].strftime('%H:%M') %>" required/>
+            <label class="labelTime" for="endTimeEdit">終了時間</label>
+            <input id="endTimeEdit" class="form-time" type="time" name="end_time" value="<%= @task["end_time"].strftime('%H:%M') %>" required />
           </div>
         </div>
+        <div id="validationMessage" style="color: red;"></div>
+
         <div>
           <p>タスク</p>
           <input class="form-task" type="text" name="task_name" value="<%= @task["name"] %>" required />
@@ -32,6 +34,6 @@
       </form>
     </main>
     <script src="/js/main.js"></script>
-    <script src="/js/edit-task.js"></script>
+    <script type="module" src="/js/edit-task.js"></script>
   </body>
 </html>
