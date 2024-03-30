@@ -16,10 +16,19 @@ class WebApp < Grape::API
         puts 'ユーザー存在しない'
         user_id = $task_manager.add_user
         session[:user_id] = user_id
-        user_id
       else
         # 既に存在するユーザーを取得
-        $task_manager.find_user(session[:user_id])
+        puts session[:user_id]
+        user = $task_manager.find_user(session[:user_id])
+        if user
+          puts "ユーザー#{user['id']}がログインしました"
+          user['id']
+        else
+          puts 'セッションのユーザーIDに対応するユーザーがデータベースに存在しない'
+          session.delete(:user_id)
+          user_id = $task_manager.add_user
+          session[:user_id] = user_id
+        end
       end
     end
 
@@ -62,6 +71,9 @@ class WebApp < Grape::API
   end
 
   get '/history' do
+    today = Date.today.strftime('%Y-%m-%d')
+    puts today
+    @tasks = $task_manager.get_task_history_by_date(current_user, today)
     render('history')
   end
 end

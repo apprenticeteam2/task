@@ -19,7 +19,7 @@ services:
     platform: linux/x86_64
     command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci # mysqlの文字コード
     volumes:
-      - db-data:/var/lib/mysql # データベースデータを永続化する
+      - db-data:/var/lib/mysql
       - ./task.sql:/docker-entrypoint-initdb.d/task.sql
     ports:
       - '3307:3306'
@@ -30,6 +30,7 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       MYSQL_HOST: ${MYSQL_HOST}
       MYSQL_ROOT_USER: ${MYSQL_ROOT_USER}
+      TZ: Asia/Tokyo
     networks:
       - app-net
 

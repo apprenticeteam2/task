@@ -3,7 +3,6 @@ export function judgeTime() {
 		console.log('ページを読み込みました')
 		// タスク完了ボタンの情報を取得
 		const tasks = tasksData
-		console.log(tasks)
 		tasks.forEach((task) => {
 			// erb側でswitch idの付与しました
 			// const addIdToSwitch = document.getElementsByClassName("switch");
@@ -49,15 +48,42 @@ export function judgeTime() {
 
 				/*6:50-7:10(6:55にクリア) 時間が違う場合に対応するため、時間を分数に直して比較。
 				 */
+				let is_task_success
 				if (startTotalMinutes <= currentTotalMinutes && currentTotalMinutes <= endTotalMinutes) {
 					// 成功メッセージ
 					console.log('成功')
+					is_task_success = true
 					showModal('タスクは成功しました！')
 				} else {
 					// 失敗メッセージ
 					console.log('失敗')
+					is_task_success = false
 					showModal('タスクは失敗しました！')
 				}
+				fetch(`/api/task/${task.id}/complete`, {
+					method: 'PATCH',
+					headers: {
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify({
+						task_id: task.id,
+						completed: is_task_success,
+					}),
+				})
+					.then((response) => {
+						if (!response.ok) {
+							throw new Error('サーバーエラー')
+						}
+						return response.json()
+					})
+					.then((data) => {
+						if (data.completed == 1) {
+							document.getElementById(`task${task.id}`).classList.add('task-success')
+						} else if (data.completed == 0) {
+							document.getElementById(`task${task.id}`).classList.add('task-fail')
+						}
+					})
+					.catch((error) => console.log('error', error))
 			})
 		})
 
