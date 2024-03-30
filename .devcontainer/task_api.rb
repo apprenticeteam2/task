@@ -41,19 +41,17 @@ class TaskAPI < Grape::API
   end
 
   resource :api do
-    # タスク取得 *erbなら使わない
-    # get :tasks do
-    #   tasks_array = $task_manager.get_tasks.map do |task|
-    #     {
-    #       id: task['id'],
-    #       name: task['name'],
-    #       start_time: task['start_time'],
-    #       end_time: task['end_time'],
-    #       completed: task['completed']
-    #     }
-    #   end
-    #   tasks_array
-    # end
+
+    resource :tasks do
+      get :history do
+        user_id = current_user
+        date = params[:date]
+        tasks = $task_manager.get_task_history_by_date(user_id, date)
+        status 200
+        { tasks: tasks }
+      end
+    end
+
     resource :task do
       # タスク追加
       post do

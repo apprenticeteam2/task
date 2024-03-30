@@ -71,6 +71,9 @@ class WebApp < Grape::API
   end
 
   get '/history' do
+    today = Date.today.strftime('%Y-%m-%d')
+    puts today
+    @tasks = $task_manager.get_task_history_by_date(current_user, today)
     render('history')
   end
 end

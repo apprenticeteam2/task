@@ -28,6 +28,7 @@ services:
       MYSQL_DATABASE: task_app
       MYSQL_USER: myuser
       MYSQL_PASSWORD: mypass
+      TZ: Asia/Tokyo
     networks:
       - app-net
 

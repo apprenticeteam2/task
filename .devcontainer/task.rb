@@ -52,7 +52,7 @@ class TaskManager
   end
 
   def get_tasks(user_id)
-    query =  %{SELECT * FROM tasks AS t
+    query =  %{SELECT t.id, t.user_id, t.name, t.start_time, t.end_time, h.completed FROM tasks AS t
                 LEFT JOIN (
                     SELECT * FROM history WHERE completed_date = CURDATE()
                 ) AS h
@@ -73,6 +73,28 @@ class TaskManager
     tasks.to_a
   rescue Mysql2::Error => e
     puts "タスクの取得に失敗しました: #{e.message}"
+  end
+
+  def get_task_history_by_date(user_id, date)
+    query =  %{SELECT t.id, t.user_id, t.name, t.start_time, t.end_time, h.completed FROM tasks AS t
+                INNER JOIN (
+                    SELECT * FROM history WHERE completed_date = ?
+                ) AS h
+                  ON t.id = h.task_id
+                WHERE t.user_id = ?}
+    tasks = @client.prepare(query).execute(date, user_id)
+    if tasks
+      puts 'タスク履歴の取得に成功しました。'
+    else
+      puts 'タスク履歴は見つかりませんでした。'
+    end
+    tasks.each do |row|
+      row['start_time'] = row['start_time'].strftime('%H:%M')
+      row['end_time'] = row['end_time'].strftime('%H:%M')
+    end
+    tasks.to_a
+  rescue Mysql2::Error => e
+    puts "タスク履歴の取得に失敗しました: #{e.message}"
   end
 
   def get_todays_task_status(user_id)

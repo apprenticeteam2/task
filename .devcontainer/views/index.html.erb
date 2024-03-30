@@ -49,6 +49,7 @@
       const tasksData = <%= @tasks.to_json.html_safe %>;
     </script>
     <script src="/js/main.js"></script>
+    <script src="/js/show_time.js"></script>
     <script type='module' src="/js/time.js">
       <script type='module' src="/js/task_time.js">
         const tasksDataForTime = <%= @tasks.to_json.html_safe %>;

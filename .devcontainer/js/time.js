@@ -3,7 +3,6 @@ export function judgeTime() {
 		console.log('ページを読み込みました')
 		// タスク完了ボタンの情報を取得
 		const tasks = tasksData
-		console.log(tasks)
 		tasks.forEach((task) => {
 			// erb側でswitch idの付与しました
 			// const addIdToSwitch = document.getElementsByClassName("switch");
