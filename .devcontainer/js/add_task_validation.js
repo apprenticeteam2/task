@@ -1,21 +1,19 @@
 export function validation() {
 
-// インプット要素をDOMでとってくる。
+	// インプット要素をDOMでとってくる。
 	// インプットがあった場合、イベント発生。
-	document.getElementById("labelTime").addEventListener("input", function() {
+	function validateTime(event) {
 		const messageElement = document.getElementById("validationMessage");
-		console.log(messageElement);
+		// startDateTimeの中身は、14:35の形式。
 		const startDateTime = document.getElementById("startTimeAdd").value;
-		//16:35
-		console.log(startDateTime);
-		console.log(startDateTime);
 		const endDateTime = document.getElementById("endTimeAdd").value;
+		// 時間を分単位に変換する関数
 		function convertToMinutes(time) {
 			let [hours, minutes] = time.split(':').map(num => parseInt(num, 10));
 			return hours * 60 + minutes;
 		}
 
-		// 開始時間と終了時間を比較するため、12時間制を24時間制に変更。
+		// 開始時間と終了時間を比較するため、時間を分単位に変更
 		const startTimeMinutes = convertToMinutes(startDateTime);
 		const endTimeMinutes = convertToMinutes(endDateTime);
 
@@ -23,12 +21,21 @@ export function validation() {
 		if (startTimeMinutes < endTimeMinutes) {
 			// エラーメッセージはなし。
 			messageElement.textContent = '';
-		// 開始時間が終了時間よりも遅い場合。
+			// 開始時間が終了時間よりも遅い場合。
 		} else {
 			// エラーメッセージを表示
 			messageElement.textContent = '開始時間は、終了時間よりも以前の時間にしてください。';
+			// エラーがある場合、フォームの送信を阻止。
+			if (event) event.preventDefault();
 		}
-	});
+	};
+
+	// 入力フィールドとフォームの変更に対するイベントリスナーを設定。
+
+	document.getElementById("startTimeAdd").addEventListener("input", validateTime);
+	document.getElementById("endTimeAdd").addEventListener("input", validateTime);
+	document.querySelector("form").addEventListener("submit", validateTime);
+
 
 }
 
