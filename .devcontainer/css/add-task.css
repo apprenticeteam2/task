@@ -1,8 +1,10 @@
 
 .time-range {
   display: flex;
-  justify-content: start;
+  justify-content: center;
   align-items: center;
+  margin: auto 0;
+  width: 100%;
 }
 
 .form-time  {
@@ -12,7 +14,8 @@
   border: 1px solid var(--color_input_border);
   border-radius: 8px;
   font-size: var(--font_size_form);
-
+	letter-spacing: 0.1rem;
+	max-width: 10rem;
 }
 
 form {
@@ -75,10 +78,22 @@ form > div > p {
   display: flex;
   flex-direction: column;
   width: 100%;
-  margin: 0 auto;
+	max-width: 12rem;
+	margin: 0;
 }
 
 label {
   font-size: var(--font_size_p);
   margin-bottom:0.4em;
+  padding-left: 0.5rem;
+}
+
+.time-range input {
+  margin-bottom: 0.5rem;
+}
+
+.validation {
+  height: 2rem;
+  width:100%;
+  text-align: center;
 }
