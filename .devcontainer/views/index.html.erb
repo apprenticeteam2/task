@@ -10,28 +10,32 @@
         <time class="date" id="date">01/01(日)</time>
       </div>
       <div class="tasks">
-        <% @tasks && @tasks.each_with_index do |task, idx| %>
-          <div class="task">
-            <a href="/edit/<%= task['id'] %>">
-              <div class="time-range">
-                <p>
-                  <time class="start-time" datetime="<%= task['start_time'] %>"><%= task['start_time'] %></time>
-                  -
-                  <time class="end-time" datetime="<%= task['end_time'] %>"><%= task['end_time'] %></time>
-                </p>
-              </div>
-              <div class="task-footer">
-                <div class="task-name"><%= task['name'] %></div>
-                <div class="task-status" role="status"></div>
-                <div class="switch-wrapper">
-                  <input type="checkbox" id="switch<%= task['id'] %>" class="switch" />
-                  <label for="switch<%= task['id'] %>">
-                    <div id="toggle" class="toggle-button"></div>
-                  </label>
+        <% if @tasks && !@tasks.empty? %>
+          <% @tasks.each_with_index do |task, idx| %>
+            <div class="task">
+              <a href="/edit/<%= task['id'] %>">
+                <div class="time-range">
+                  <p>
+                    <time class="start-time" datetime="<%= task['start_time'] %>"><%= task['start_time'] %></time>
+                    -
+                    <time class="end-time" datetime="<%= task['end_time'] %>"><%= task['end_time'] %></time>
+                  </p>
                 </div>
-              </div>
-            </a>
-          </div>
+                <div class="task-footer">
+                  <div class="task-name"><%= task['name'] %></div>
+                  <div class="task-status" role="status"></div>
+                  <div class="switch-wrapper">
+                    <input type="checkbox" id="switch<%= task['id'] %>" class="switch" />
+                    <label for="switch<%= task['id'] %>">
+                      <div id="toggle" class="toggle-button"></div>
+                    </label>
+                  </div>
+                </div>
+              </a>
+            </div>
+          <% end %>
+        <% else %>
+          <div>タスクがない</div>
         <% end %>
       </div>
       <div id="modal" class="modal">
