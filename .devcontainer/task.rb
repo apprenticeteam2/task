@@ -57,8 +57,10 @@ class TaskManager
                     SELECT * FROM history WHERE completed_date = CURDATE()
                 ) AS h
                   ON t.id = h.task_id
-                WHERE t.user_id = ?}
+                WHERE t.user_id = ?
+                ORDER BY ABS(TIMESTAMPDIFF(SECOND, start_time, NOW()))}
     tasks = @client.prepare(query).execute(user_id)
+    puts 'aa'
     if tasks
       puts 'タスクの取得に成功しました。'
     else
