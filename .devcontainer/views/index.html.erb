@@ -11,7 +11,7 @@
       </div>
       <div class="tasks">
         <% @tasks && @tasks.each_with_index do |task, idx| %>
-          <div class="task">
+          <div id="task<%= task["id"] %>" class="task<%= ' task-success' if task['completed'] == 1 %><%= ' task-fail' if task['completed'] == 0 %>">
             <a href="/edit/<%= task['id'] %>">
               <div class="time-range">
                 <p>

@@ -48,7 +48,6 @@ class TaskAPI < Grape::API
     #   end
     #   tasks_array
     # end
-
     resource :task do
       # タスク追加
       post do
@@ -66,6 +65,17 @@ class TaskAPI < Grape::API
           validate_user!(user_id)
         end
 
+        patch :complete do
+          task_id = params[:id]
+          is_task_completed = params['completed']
+          data = $task_manager.update_task_completed(task_id, is_task_completed)
+          status 200
+          { completed: data }
+        rescue StandardError => e
+          status 400
+          { error: e.message }
+        end
+
         # formではgetかpostしか使えないためメソッドオーバーライド
         post do
           task_id = params[:id]
@@ -80,11 +90,6 @@ class TaskAPI < Grape::API
             $task_manager.delete_task(task_id)
             redirect '/', permanent: true
           end
-        end
-
-        # タスク完了
-        patch :complete do
-          # タスク完了のロジックをここに実装
         end
       end
     end

@@ -96,4 +96,13 @@ class TaskManager
   rescue Mysql2::Error => e
     puts "タスク#{task_id}の削除に失敗しました: #{e.message}"
   end
+
+  def update_task_completed(task_id, is_task_completed)
+    query = 'UPDATE tasks SET completed = ? WHERE id = ?'
+    @client.prepare(query).execute(is_task_completed, task_id)
+    puts "タスク#{task_id}成否のアップデートに成功しました。"
+    is_task_completed
+  rescue Mysql2::Error => e
+    puts "タスク#{task_id}成否のアップデートに失敗しました: #{e.message}"
+  end
 end
