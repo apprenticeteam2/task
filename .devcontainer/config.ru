@@ -3,6 +3,8 @@ require_relative 'db_config'
 require_relative 'web_app'
 require_relative 'task_api'
 
+use Rack::RewindableInput::Middleware
+
 use Rack::Static,
   urls: ['/images', '/js', '/css']
 

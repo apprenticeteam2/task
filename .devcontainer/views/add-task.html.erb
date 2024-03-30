@@ -10,23 +10,23 @@
         <div>
           <p>期間</p>
           <label id="labelTime"></label>
-            <input id="startTimeAdd" class="form-time" type="time" name="start_time" />
-            <input id="endTimeAdd" class="form-time" type="time" name="end_time" />
-            <div id="validationMessage" style="color: red;"></div>
+          <input id="startTimeAdd" class="form-time" type="time" name="start_time" required/>
+          <input id="endTimeAdd" class="form-time" type="time" name="end_time" required/>
+          <div id="validationMessage" style="color: red;"></div>
         </div>
         <div>
           <p>タスク</p>
-          <input class="form-task" type="text" name="name" />
+          <input class="form-task" type="text" name="name" required />
         </div>
-        <div>
-          <p>最近追加したタスク</p>
-          <select name="recent-task" id="recent-task">
-            <option value="タスク1">タスク1</option>
-            <option value="タスク2">タスク2</option>
-            <option value="タスク3">タスク3</option>
-          </select>
-        </div>
-        <input type="submit" value="追加" />
+        <%# <div>
+              <p>最近追加したタスク</p>
+              <select name="recent-task" id="recent-task" >
+                <option value="タスク1">タスク1</option>
+                <option value="タスク2">タスク2</option>
+                <option value="タスク3">タスク3</option>
+              </select>
+            </div> %>
+        <input type="submit" value="追加" required />
       </form>
     </main>
     <script src="/js/main.js"></script>

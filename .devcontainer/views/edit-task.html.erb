@@ -10,30 +10,30 @@
         <div class="time-range">
           <div class="time-wrapper-start">
             <label class="labelTimes "for="startTimeEdit">開始時間</label>
-            <input id="startTimeEdit" class="form-time" type="time" name="start_time" value="<%= @task["start_time"].strftime('%H:%M') %>" />
+            <input id="startTimeEdit" class="form-time" type="time" name="start_time" value="<%= @task["start_time"].strftime('%H:%M') %>" required />
           </div>
           <div class="time-wrapper-end">
-            <label class="labelTime" class="time-wrapper-" for="endTimeEdit">終了時間</label>
-            <input id="endTimeEdit" class="form-time" type="time" name="end_time" value="<%= @task["end_time"].strftime('%H:%M') %>" />
+            <label class="labelTime" for="endTimeEdit">終了時間</label>
+            <input id="endTimeEdit" class="form-time" type="time" name="end_time" value="<%= @task["end_time"].strftime('%H:%M') %>" required />
           </div>
         </div>
         <div id="validationMessage" style="color: red;"></div>
 
         <div>
           <p>タスク</p>
-          <input class="form-task" type="text" name="task_name" value="<%= @task["name"] %>" />
+          <input class="form-task" type="text" name="task_name" value="<%= @task["name"] %>" required />
         </div>
         <div class="btn-wrapper">
-          <input class="edit-button" type="submit" value="タスクを編集" />
+          <input class="edit-button" type="submit" value="タスクを編集" required/>
           <button id="delete-button" class="delete-button" type="button">タスクを削除</button>
         </div>
-        <input type="hidden" name="_method" value="PATCH" />
+        <input type="hidden" name="_method" value="PATCH" required />
       </form>
       <form id="delete-form" class="hidden-form" action="/api/task/<%= @task["id"] %>" method="post">
-        <input type="hidden" name="_method" value="DELETE" />
+        <input type="hidden" name="_method" value="DELETE" required />
       </form>
     </main>
-    <!-- <script src="/js/main.js"></script> -->
+    <script src="/js/main.js"></script>
     <script type="module" src="/js/edit-task.js"></script>
   </body>
 </html>
