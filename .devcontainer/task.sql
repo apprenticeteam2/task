@@ -7,7 +7,8 @@ USE task_app;
 SELECT 'CREATING DATABASE STRUCTURE' as 'INFO';
 
 DROP TABLE IF EXISTS tasks,
-                     users;
+                     users,
+                     history;
 
 -- テーブル作成
 
@@ -27,11 +28,21 @@ CREATE TABLE tasks (
     name VARCHAR(50) NOT NULL,
     start_time DATETIME NOT NULL,
     end_time DATETIME NOT NULL,
-    completed BOOLEAN DEFAULT NULL,
     fine INT NOT NULL DEFAULT 0,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE history (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    task_id BIGINT NOT NULL,
+    completed BOOLEAN DEFAULT NULL,
+    completed_date DATE NOT NULL,
+    completed_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (task_id) REFERENCES tasks(id),
+    UNIQUE(task_id, completed_date) 
 );
 
 -- ダミーデータ
