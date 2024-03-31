@@ -1,3 +1,4 @@
 require_relative 'task'
-
-$task_manager = TaskManager.new('db', 'root', 'rootpass', 'task_app')
+require 'dotenv'
+Dotenv.load
+$task_manager = TaskManager.new(ENV['MYSQL_HOST'], ENV['MYSQL_ROOT_USER'], ENV['MYSQL_ROOT_PASSWORD'], ENV['MYSQL_DATABASE'])

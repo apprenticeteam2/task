@@ -35,7 +35,9 @@ export function editTaskValidation() {
 // インプットがあった場合、イベント発生。
 	document.getElementById("startTimeEdit").addEventListener("change", validateTime);
 	document.getElementById("endTimeEdit").addEventListener("change", validateTime);
-
+	document.getElementById("delete-button").addEventListener("click", function() {
+		document.getElementById("delete-form").submit();
+	});
 	document.querySelector("form").addEventListener("submit", validateTime);
 
 	//  function (event) {
