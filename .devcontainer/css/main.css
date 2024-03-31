@@ -181,7 +181,7 @@
 }
 
 .task-range, .task-footer  p {
-	color:var(--color_task_p);
+	color:white;
 }
 
 .switch-wrapper .toggle-button {
