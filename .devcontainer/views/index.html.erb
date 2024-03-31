@@ -24,7 +24,7 @@
                 <div class="task-footer">
                   <div class="task-name"><%= task['name'] %></div>
                   <div class="task-status" role="status"></div>
-                  <div class="switch-wrapper">
+                  <div class="switch-wrapper<%= task['completed'] && ' hide-switch' %>">
                     <input type="checkbox" id="switch<%= task['id'] %>" class="switch" />
                     <label for="switch<%= task['id'] %>">
                       <div id="toggle" class="toggle-button"></div>
