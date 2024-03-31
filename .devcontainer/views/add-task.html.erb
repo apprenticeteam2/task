@@ -5,21 +5,21 @@
   <body>
     <%= render '_header' %>
     <main class="container">
-		<h2>タスク追加</h2>
+		<h2>Add task</h2>
 		<form action="/api/task" method="post">
 			<div class="time-range">
 				<div class="time-wrapper-start">
-					<label id="labelTime">開始時間</label>
+					<label id="labelTime">Start time</label>
 					<input id="startTimeAdd" class="form-time" type="time" name="start_time" required />
 				</div>
 				<div class="time-wrapper-end">
-					<label id="labelTime">終了時間</label>
+					<label id="labelTime">End time</label>
 					<input id="endTimeAdd" class="form-time" type="time" name="end_time" required />
 				</div>
 			</div>
 			<div class="validation" id="validationMessage" style="color: red;"></div>
 			<div>
-				<p>タスク</p>
+				<p>Task</p>
 				<input class="form-task" type="text" name="name" required />
 			</div>
 			<%# <div>
@@ -30,7 +30,7 @@
 					<option value="タスク3">タスク3</option>
 				</select>
 			</div> %>
-			<input class="add-task" type="submit" value="追加" />
+			<input class="add-task" type="submit" value="Add" />
 		</form>
 	</main>
   <script src="/js/main.js"></script>

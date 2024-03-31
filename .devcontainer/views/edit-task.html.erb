@@ -5,27 +5,27 @@
   <body>
     <%= render partial: '_header' %>
     <main class="container">
-      <h2>タスク編集</h2>
+      <h2>Edit</h2>
       <form action="/api/task/<%= @task["id"] %>" method="post">
         <div class="time-range">
           <div class="time-wrapper-start">
-            <label class="labelTimes "for="startTimeEdit">開始時間</label>
+            <label class="labelTimes "for="startTimeEdit">Start time</label>
             <input id="startTimeEdit" class="form-time" type="time" name="start_time" value="<%= @task["start_time"].strftime('%H:%M') %>" required />
           </div>
           <div class="time-wrapper-end">
-            <label class="labelTime" for="endTimeEdit">終了時間</label>
+            <label class="labelTime" for="endTimeEdit">End time</label>
             <input id="endTimeEdit" class="form-time" type="time" name="end_time" value="<%= @task["end_time"].strftime('%H:%M') %>" required />
           </div>
         </div>
         <div id="validationMessage" style="color: red;"></div>
 
         <div>
-          <p>タスク</p>
+          <p>Task</p>
           <input class="form-task" type="text" name="task_name" value="<%= @task["name"] %>" required />
         </div>
         <div class="btn-wrapper">
-          <input class="edit-button" type="submit" value="タスクを編集"/>
-          <button id="delete-button" class="delete-button" type="button">タスクを削除</button>
+          <input class="edit-button" type="submit" value="Edit"/>
+          <button id="delete-button" class="delete-button" type="button">Delete</button>
         </div>
         <input type="hidden" name="_method" value="PATCH" required />
       </form>

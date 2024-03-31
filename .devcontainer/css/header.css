@@ -1,3 +1,7 @@
+
+
+
+
 header {
 	background-color: var(--color_header);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -19,7 +23,8 @@ header {
 
 .title h1 {
 	font-size: 1rem;
-	text-align: center;
+	/* text-align: center; */
+
 }
 
 .icon-wrapper {
@@ -92,10 +97,12 @@ nav a:hover {
 
 .sidebar a {
 	width: 100%;
+	font-family: "Nico Moji";
 }
 
 .hide-on-mobile {
 	display: none;
+	font-family: "Nico Moji";
 }
 
 .hamburger-menu {

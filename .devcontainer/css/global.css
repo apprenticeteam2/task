@@ -1,6 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
 :root {
 	--font_size_form: 1em;
 	--font_size_p: 0.9em;
+	font-family: "M PLUS Rounded 1c"
 }
 
 * {
@@ -20,8 +23,8 @@ a {
 }
 
 h1 {
-	font-weight: bold;
-	font-size: 0.145rem;
+	/* font-family: 'Caveat', cursive; */
+	font-family: "Nico Moji";
 }
 
 h2 {
@@ -29,6 +32,7 @@ h2 {
 	margin-top: 3rem;
 	margin-bottom: 2rem;
 	font-size: 2rem;
+	font-family: "Nico Moji";
 }
 
 .container {
