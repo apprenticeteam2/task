@@ -1,21 +1,22 @@
 @charset "UTF-8";
 
 :root {
-  --color_font: #132739;
-  --color_bg: #DBE6F2;
-  --color_header: #EFF7FF;
-  --color_accent: 	#FDE088;
-  --color_task_p: #0F2631;
-  --color_task_bg: 	#F0F9FF;
-  --color_toggle_bg: #bcbdbd;
-  --color_toggle_btn:  #ffffff;
-  --color_success: #34a853;
-  --color_normal: #4285f4;
+  --color_font:#132739;
+  --color_bg:#DBE6F2;
+  --color_header:#EFF7FF;
+  --color_accent:#FDE088;
+  --color_task_p:#DBE6F2;
+  --color_task_bg:#246FD2;
+  --color_toggle_bg:#bcbdbd;
+  --color_toggle_btn:#ffffff;
+  --color_success:#009d31;
+  --color_normal:#246FD2;
   --color_fail:#ea4335;
   --color_nav_hover:#ffffff;
   --color_input_border: #ddd;
-  --color_form_bg: #F0F9FF;
-  --color_btn_txt: #ffffff;
-  --color_btn_bg: #4285f4;
-  --color_btn_dlt: #ea4335;
+  --color_form_bg:#F0F9FF;
+  --color_btn_txt:#ffffff;
+  --color_btn_bg:#246FD2;
+  --color_btn_dlt:#D91E00;
+  --color_font_time: #4b4c60;;
 }

@@ -20,10 +20,12 @@
 
 .time {
 	font-size: 60px;
+	color: var(--color_font_time)
 }
 
 .date {
 	margin: 8px 0;
+	color: var(--color_font_time)
 }
 
 .tasks {
@@ -40,10 +42,60 @@
 	/* padding: 12px; */
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
 	border-radius: 10px;
-	background-color: var(--color_task_bg);
+	background-color: #246FD2;
+	transition: background-color 1s ease;
 }
 
-img {
+.notask {
+	width: 100%;
+	text-align: center;
+}
+
+.notask img {
+	max-width: 400px;
+	height: auto;
+	width: 80vw;
+}
+
+.fixed-add-task {
+	position: fixed;
+	z-index: 100;
+	top: 25vh;
+	right: 2vw;
+}
+
+.fixed-add-task img {
+	width: 10rem;
+	height: auto;
+	border-radius: 50%;
+	cursor: pointer;
+	position: relative;
+	transition: all 0.3s ease;
+}
+
+.fixed-add-task img:hover {
+	transform: translateY(-10px);
+}
+
+.fixed-add-task_2  {
+	position: fixed;
+	text-align: center;
+	z-index: 100;
+	top: 60vh;
+	right: auto;
+}
+
+.fixed-add-task_2 img {
+	width: 10rem;
+	height: auto;
+	border-radius: 50%;
+	cursor: pointer;
+	position: relative;
+	transition: all 0.3s ease;
+}
+
+.comment {
+	text-align: center;
 	width: 100%;
 }
 
@@ -55,6 +107,15 @@ img {
 
 	.task:nth-child(3n) {
 		margin-right: 0;
+	}
+
+	.fixed-add-task img{
+		display: none;
+	}
+
+	.notask img {
+		max-width: 400px;
+		height: auto;
 	}
 }
 
@@ -144,11 +205,26 @@ img {
 }
 
 .task-success {
-	background-color: var(--color_success);
+	background-color:#2EAC34;
+
 }
 
 .task-fail {
-	background-color: var(--color_fail);
+	background-color: #ea4335;
+}
+
+.switch:checked + label .toggle-button {
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 #modal {

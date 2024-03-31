@@ -43,7 +43,7 @@ CREATE TABLE history (
     completed_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (task_id) REFERENCES tasks(id),
-    UNIQUE(task_id, completed_date) 
+    UNIQUE(task_id, completed_date)
 );
 
 -- ダミーデータ

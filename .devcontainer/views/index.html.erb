@@ -17,7 +17,7 @@
                 <div class="time-range">
                   <p>
                     <time class="start-time" datetime="<%= task['start_time'] %>"><%= task['start_time'] %></time>
-                    -
+                    
                     <time class="end-time" datetime="<%= task['end_time'] %>"><%= task['end_time'] %></time>
                   </p>
                 </div>
@@ -35,7 +35,13 @@
             </div>
           <% end %>
         <% else %>
+        <p class="comment"><p>
+        <a href="/new" class="fixed-add-task">
+        <img src="images/addtask.png" alt="タスクの追加" title="新しいタスクの追加">
+        </a>
+        <div class="notask">
           <img src="images/girl.png">
+        <div>
         <% end %>
       </div>
       <div id="modal" class="modal">
