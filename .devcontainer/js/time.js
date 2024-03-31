@@ -50,15 +50,9 @@ export function judgeTime() {
 				 */
 				let is_task_success
 				if (startTotalMinutes <= currentTotalMinutes && currentTotalMinutes <= endTotalMinutes) {
-					// 成功メッセージ
-					console.log('成功')
 					is_task_success = true
-					showModal('タスクは成功しました！')
 				} else {
-					// 失敗メッセージ
-					console.log('失敗')
 					is_task_success = false
-					showModal('タスクは失敗しました！')
 				}
 				fetch(`/api/task/${task.id}/complete`, {
 					method: 'PATCH',
@@ -79,11 +73,25 @@ export function judgeTime() {
 					.then((data) => {
 						const taskElement = document.getElementById(`task${task.id}`)
 						const switchWrapper = taskElement.querySelector('.switch-wrapper')
+						const modalSuccess = document.getElementById('modalSuccess')
+						const modalFailure = document.getElementById('modalFailure')
 
 						if (data.completed == 1) {
+							// 成功メッセージ
+							console.log('成功')
 							taskElement.classList.add('task-success')
+							modalSuccess.classList.remove('hide-img')
+							modalFailure.classList.add('hide-img')
+							// modalImage.src = 'images/success.png'
+							showModal('タスクは成功しました！')
 						} else if (data.completed == 0) {
+							// 失敗メッセージ
+							console.log('失敗')
 							taskElement.classList.add('task-fail')
+							modalSuccess.classList.add('hide-img')
+							modalFailure.classList.remove('hide-img')
+							// modalImage.src = 'images/failure.png'
+							showModal('タスクは失敗しました！')
 						}
 						switchWrapper.classList.add('hide-switch')
 					})

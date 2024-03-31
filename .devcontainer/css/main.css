@@ -70,7 +70,6 @@
 	left: 75%;
 }
 
-
 .fixed-add-task img:hover {
 	transform: translateY(-10px);
 }
@@ -233,18 +232,29 @@
 	inset: 0;
 	margin: auto;
 	border: 1px solid #888;
-	width: 30%;
-	height: 30%;
+	max-width: 400px;
+	width: 90%;
+	height: 300px;
 	border-radius: 30px;
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
+	overflow: hidden;
 }
 
 #modalText {
-	position: fixed;
-	inset: 0;
-	margin: 300px 200px;
 	text-align: center;
 	color: black;
 	font-weight: 800;
+}
+
+.modalImg {
+	height: 100%;
+	object-fit: contain;
+}
+
+.hide-img {
+	display: none;
 }
 
 .hide-switch {
