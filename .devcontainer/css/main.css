@@ -1,5 +1,6 @@
 .container {
 	padding: 0 2% 0 2%;
+	align-items: center;
 }
 
 .time-wrapper {
@@ -20,12 +21,12 @@
 
 .time {
 	font-size: 60px;
-	color: var(--color_font_time)
+	color: var(--color_font_time);
 }
 
 .date {
 	margin: 8px 0;
-	color: var(--color_font_time)
+	color: var(--color_font_time);
 }
 
 .tasks {
@@ -42,73 +43,49 @@
 	/* padding: 12px; */
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
 	border-radius: 10px;
-	background-color: #246FD2;
+	background-color: #246fd2;
 	transition: background-color 1s ease;
 }
 
 .notask {
-	width: 100%;
+	max-width: 400px;
+	max-width: 90vw;
 	text-align: center;
+	position: relative;
+	translate: -10px;
 }
 
 .notask img {
 	max-width: 400px;
 	height: auto;
-	width: 80vw;
+	width: 100%;
 }
 
 .fixed-add-task {
-	position: fixed;
+	height: auto;
+	width: 40%;
+	position: absolute;
 	z-index: 100;
-	top: 25vh;
-	right: 2vw;
+	top: -10%;
+	left: 75%;
 }
 
-.fixed-add-task img {
-	width: 10rem;
-	height: auto;
-	border-radius: 50%;
-	cursor: pointer;
-	position: relative;
-	transition: all 0.3s ease;
-	animation: bounceEvery5Seconds 5s infinite;
-}
 
 .fixed-add-task img:hover {
 	transform: translateY(-10px);
 }
 
 @keyframes bounceEvery5Seconds {
-  0%, 10%, 100% { /* 0%と10%で元の位置、90%以上の時間は元の位置に保つ */
-    transform: translateY(0);
-  }
-  5% { /* 総持続時間の5%の時点で最高点に達する（この場合は0.5秒） */
-    transform: translateY(-10px); /* 跳ねる高さ */
-  }
-}
-
-
-
-.fixed-add-task_2  {
-	position: fixed;
-	text-align: center;
-	z-index: 100;
-	top: 60vh;
-	right: auto;
-}
-
-.fixed-add-task_2 img {
-	width: 10rem;
-	height: auto;
-	border-radius: 50%;
-	cursor: pointer;
-	position: relative;
-	transition: all 0.3s ease;
-}
-
-.comment {
-	text-align: center;
-	width: 100%;
+	0%,
+	10%,
+	100% {
+		/* 0%と10%で元の位置、90%以上の時間は元の位置に保つ */
+		transform: translateY(0);
+	}
+	5% {
+		/* 総持続時間の5%の時点で最高点に達する（この場合は0.5秒） */
+		transform: translateY(-10px); /* 跳ねる高さ */
+	}
 }
 
 @media (min-width: 670px) {
@@ -121,16 +98,14 @@
 		margin-right: 0;
 	}
 
-	.fixed-add-task img{
+	/* .fixed-add-task img{
 		display: none;
-	}
+	} */
 
 	.notask img {
 		max-width: 400px;
 		height: auto;
 	}
-
-
 }
 
 .task p {
@@ -219,8 +194,7 @@
 }
 
 .task-success {
-	background-color:#2EAC34;
-
+	background-color: #2eac34;
 }
 
 .task-fail {
@@ -228,17 +202,17 @@
 }
 
 .switch:checked + label .toggle-button {
-  animation: fadeOut 1s forwards;
+	animation: fadeOut 1s forwards;
 }
 
 @keyframes fadeOut {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
+	0% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+		visibility: hidden;
+	}
 }
 
 #modal {
