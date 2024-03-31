@@ -13,11 +13,13 @@
 #time {
 	display: block;
 	font-size: 4rem;
+	font-family: "Nico Moji";
 }
 
 #date {
 	display: block;
 	margin: 8px 0;
+	font-family: "Nico Moji"; 
 }
 
 .time {
@@ -26,6 +28,7 @@
 }
 
 .date {
+	font-family: sans-serif;
 	margin: 8px 0;
 	color: var(--color_font_time)
 }
@@ -73,11 +76,7 @@
 	cursor: pointer;
 	position: relative;
 	transition: all 0.3s ease;
-	animation: bounceEvery5Seconds 5s infinite;
-}
-
-.fixed-add-task img:hover {
-	transform: translateY(-10px);
+	animation: bounceEvery5Seconds 5s linear infinite;
 }
 
 @keyframes bounceEvery5Seconds {
@@ -85,11 +84,14 @@
     transform: translateY(0);
   }
   5% { /* 総持続時間の5%の時点で最高点に達する（この場合は0.5秒） */
-    transform: translateY(-10px); /* 跳ねる高さ */
+    transform: translateY(-20px); /* 跳ねる高さ */
   }
 }
 
-
+.fixed-add-task img:hover {
+	transform: translateY(-10px) scale(1.1) ;
+	transition: transform 0.3s ease ;
+}
 
 .fixed-add-task_2  {
 	position: fixed;
