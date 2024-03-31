@@ -9,8 +9,8 @@
       <div class="date-picker-wrapper">
         <input id="date-picker" class="date-picker" type="date" />
       </div>
-      <div class="tasks">
-        <% if @tasks && !@tasks.empty? %>
+      <% if @tasks && !@tasks.empty? %>
+        <div class="tasks">
           <% @tasks.each_with_index do |task, idx| %>
             <div id="task<%= task["id"] %>" class="task<%= ' task-success' if task['completed'] == 1 %><%= ' task-fail' if task['completed'] == 0 %>">
               <div class="time-range">
@@ -26,10 +26,12 @@
               </div>
             </div>
           <% end %>
-        <% else %>
+        </div>
+      <% else %>
+        <div class="notask">
           <img src="images/girl.png">
-        <% end %>
-      </div>
+        </div>
+      <% end %>
     </main>
     <script src="/js/main.js"></script>
     <script src="/js/history.js"></script>
