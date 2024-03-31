@@ -9,22 +9,21 @@
         <time class="time" id="time">0:00</time>
         <time class="date" id="date">01/01(日)</time>
       </div>
-      <div class="tasks">
-        <% if @tasks && !@tasks.empty? %>
+      <% if @tasks && !@tasks.empty? %>
+        <div class="tasks">
           <% @tasks.each_with_index do |task, idx| %>
             <div id="task<%= task["id"] %>" class="task<%= ' task-success' if task['completed'] == 1 %><%= ' task-fail' if task['completed'] == 0 %>">
               <a href="/edit/<%= task['id'] %>">
                 <div class="time-range">
                   <p>
                     <time class="start-time" datetime="<%= task['start_time'] %>"><%= task['start_time'] %></time>
-                    
                     <time class="end-time" datetime="<%= task['end_time'] %>"><%= task['end_time'] %></time>
                   </p>
                 </div>
                 <div class="task-footer">
                   <div class="task-name"><%= task['name'] %></div>
                   <div class="task-status" role="status"></div>
-                  <div class="switch-wrapper">
+                  <div class="switch-wrapper<%= task['completed'] && ' hide-switch' %>">
                     <input type="checkbox" id="switch<%= task['id'] %>" class="switch" />
                     <label for="switch<%= task['id'] %>">
                       <div id="toggle" class="toggle-button"></div>
@@ -34,20 +33,21 @@
               </a>
             </div>
           <% end %>
-        <% else %>
-        <p class="comment"><p>
-        <a href="/new" class="fixed-add-task">
-        <img src="images/addtask.png" alt="タスクの追加" title="新しいタスクの追加">
-        </a>
+        </div>
+      <% else %>
         <div class="notask">
+          <a href="/new" class="fixed-add-task">
+            <img src="images/addtask.png" alt="タスクの追加" title="新しいタスクの追加">
+          </a>
           <img src="images/girl.png">
-        <div>
-        <% end %>
-      </div>
+        </div>
+      <% end %>
       <div id="modal" class="modal">
         <div id="modalContent">
           <span class="closeButton"></span>
           <p id="modalText">ここにメッセージが表示されます。</p>
+          <img id="modalSuccess" class="modalImg hide-img" src="images/success.png">
+          <img id="modalFailure" class="modalImg hide-img" src="images/failure.png">
         </div>
       </div>
     </main>
