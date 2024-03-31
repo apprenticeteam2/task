@@ -1,10 +1,6 @@
-
-
 .container {
 	padding: 0 2% 0 2%;
 }
-
-
 
 .time-wrapper {
 	text-align: center;
@@ -42,7 +38,7 @@
 	width: 100%;
 	margin-bottom: 1rem;
 	/* padding: 12px; */
-	box-shadow:0px 4px 10px rgba(0, 0, 0, 0.2);
+	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
 	border-radius: 10px;
 	background-color: var(--color_task_bg);
 }
@@ -51,10 +47,7 @@ img {
 	width: 100%;
 }
 
-
 @media (min-width: 670px) {
-
-
 	.task {
 		width: 32%;
 		margin-right: 2%;
@@ -87,7 +80,7 @@ img {
 
 .time-range {
 	font-size: 1em;
-	border-bottom: 1px solid #E0DFE2;
+	border-bottom: 1px solid #e0dfe2;
 	height: 2rem;
 	line-height: 2rem;
 	padding: 0 0 0 0.5rem;
@@ -103,8 +96,9 @@ img {
 	font-size: 1em;
 }
 
-.task-range, .task-footer  p {
-	color:var(--color_task_p);
+.task-range,
+.task-footer p {
+	color: var(--color_task_p);
 }
 
 .switch-wrapper .toggle-button {
@@ -129,10 +123,10 @@ img {
 	background: var(--color_toggle_btn);
 	border: 1px solid var(--color_toggle_bg);
 	z-index: 5;
-	transition: .2s;
+	transition: 0.2s;
 }
 
-.switch-wrapper label{
+.switch-wrapper label {
 	display: block;
 }
 
@@ -140,12 +134,12 @@ img {
 	display: none;
 }
 
-.switch-wrapper input[type='checkbox']:checked + label .toggle-button{
+.switch-wrapper input[type='checkbox']:checked + label .toggle-button {
 	background-color: var(--color_normal);
 }
 
-.switch-wrapper input[type='checkbox']:checked + label .toggle-button::after{
-	border-color:var(--color_normal);
+.switch-wrapper input[type='checkbox']:checked + label .toggle-button::after {
+	border-color: var(--color_normal);
 	transform: translateX(100%);
 }
 
@@ -165,8 +159,8 @@ img {
 	margin: auto;
 	width: 100%;
 	height: 100%;
-	background-color: rgb(0,0,0);
-  background-color: rgba(0,0,0,0.4);
+	background-color: rgb(0, 0, 0);
+	background-color: rgba(0, 0, 0, 0.4);
 }
 
 #modalContent {
@@ -187,4 +181,8 @@ img {
 	text-align: center;
 	color: black;
 	font-weight: 800;
+}
+
+.hide-switch {
+	display: none;
 }
