@@ -73,11 +73,23 @@
 	cursor: pointer;
 	position: relative;
 	transition: all 0.3s ease;
+	animation: bounceEvery5Seconds 5s infinite;
 }
 
 .fixed-add-task img:hover {
 	transform: translateY(-10px);
 }
+
+@keyframes bounceEvery5Seconds {
+  0%, 10%, 100% { /* 0%と10%で元の位置、90%以上の時間は元の位置に保つ */
+    transform: translateY(0);
+  }
+  5% { /* 総持続時間の5%の時点で最高点に達する（この場合は0.5秒） */
+    transform: translateY(-10px); /* 跳ねる高さ */
+  }
+}
+
+
 
 .fixed-add-task_2  {
 	position: fixed;
@@ -121,6 +133,8 @@
 		max-width: 400px;
 		height: auto;
 	}
+
+
 }
 
 .task p {
