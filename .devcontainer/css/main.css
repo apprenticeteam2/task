@@ -215,6 +215,20 @@
 	background-color: #ea4335;
 }
 
+.switch:checked + label .toggle-button {
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 #modal {
 	display: none;
 	position: fixed;
