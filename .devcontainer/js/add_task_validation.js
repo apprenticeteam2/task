@@ -16,16 +16,15 @@ export function validation() {
 		const startTimeMinutes = convertToMinutes(startDateTime)
 		const endTimeMinutes = convertToMinutes(endDateTime)
 
-		// 通常通り、開始時間が終了時間よりも早い場合。
-		if (startTimeMinutes < endTimeMinutes) {
-			// エラーメッセージはなし。
-			messageElement.textContent = ''
-			// 開始時間が終了時間よりも遅い場合。
-		} else {
+		// 終了時間が開始時間よりも早い場合
+		if (startTimeMinutes > endTimeMinutes && startTimeMinutes != NaN && endTimeMinutes != NaN) {
 			// エラーメッセージを表示
 			messageElement.textContent = '開始時間は、終了時間よりも以前の時間にしてください。'
 			// エラーがある場合、フォームの送信を阻止。
 			if (event) event.preventDefault()
+		} else {
+			// エラーメッセージはなし。
+			messageElement.textContent = ''
 		}
 	}
 

@@ -58,6 +58,7 @@ class TaskManager
                 ) AS h
                   ON t.id = h.task_id
                 WHERE t.user_id = ?
+                  AND t.visible = TRUE
                 ORDER BY ABS(TIMESTAMPDIFF(SECOND, start_time, NOW()))}
     tasks = @client.prepare(query).execute(user_id)
     puts 'aa'
@@ -143,7 +144,7 @@ class TaskManager
   end
 
   def delete_task(task_id)
-    query = 'DELETE from tasks WHERE id = ?'
+    query = 'UPDATE tasks SET visible = FALSE WHERE id = ?'
     @client.prepare(query).execute(task_id)
     puts "タスク#{task_id}の削除に成功しました。"
   rescue Mysql2::Error => e

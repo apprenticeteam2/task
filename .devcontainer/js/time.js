@@ -77,11 +77,15 @@ export function judgeTime() {
 						return response.json()
 					})
 					.then((data) => {
+						const taskElement = document.getElementById(`task${task.id}`)
+						const switchWrapper = taskElement.querySelector('.switch-wrapper')
+
 						if (data.completed == 1) {
-							document.getElementById(`task${task.id}`).classList.add('task-success')
+							taskElement.classList.add('task-success')
 						} else if (data.completed == 0) {
-							document.getElementById(`task${task.id}`).classList.add('task-fail')
+							taskElement.classList.add('task-fail')
 						}
+						switchWrapper.classList.add('hide-switch')
 					})
 					.catch((error) => console.log('error', error))
 			})
