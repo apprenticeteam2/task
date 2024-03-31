@@ -53,12 +53,12 @@ export function judgeTime() {
 					// 成功メッセージ
 					console.log('成功')
 					is_task_success = true
-					showModal('タスクは成功しました！')
+					showModal('タスクを成功しました！')
 				} else {
 					// 失敗メッセージ
 					console.log('失敗')
 					is_task_success = false
-					showModal('タスクは失敗しました！')
+					showModal('タスクを失敗しました...')
 				}
 				fetch(`/api/task/${task.id}/complete`, {
 					method: 'PATCH',
@@ -89,19 +89,42 @@ export function judgeTime() {
 
 		// モーダル関連の情報を取得
 		const modal = document.getElementById('modal')
-		const modalText = document.getElementById('modalText')
+		const modalTextFailure = document.getElementById('modalTextFailure')
+		const modalTextSuccess = document.getElementById('modalTextSuccess')
+		const imageFailure = document.createElement('img')
+		imageFailure.src = '../images/failure.png'
+		imageFailure.alt = '失敗画像'
+		imageFailure.className = 'failure_image'
+
+		const imageSuccess = document.createElement('img')
+		imageSuccess.src = '../images/success.png'
+		imageSuccess.alt = '成功画像'
+		imageSuccess.className = 'success_image'
 
 		// モーダルの閉じるボタンの情報を取得
 		const closeButton = document.querySelector('.closeButton')
 		// モーダルを表示する関数
 		function showModal(message) {
-			modalText.textContent = message
-			modal.style.display = 'block'
+			if (message == 'タスクを失敗しました...' ) {
+				modalTextFailure.textContent = message
+				modalTextSuccess.textContent = ''
+				modalTextFailure.after(imageFailure)
+				imageSuccess.remove();
+
+				modal.style.display = 'block'
+			} else {
+				modalTextSuccess.textContent = message
+				modalTextFailure.textContent = ''
+				imageFailure.remove();
+				modalTextSuccess.after(imageSuccess)
+				modal.style.display = 'block'
+			}
 		}
 
 		// 閉じるボタンのイベント
 		closeButton.addEventListener('click', function () {
 			// モーダル非表示
+
 			modal.style.display = 'none'
 		})
 		// モーダル外をクリックしていた場合閉じる
